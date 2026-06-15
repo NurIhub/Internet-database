@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Модули</h2>
+    <a href="#lesson11">Урок 1.1 Пароли</a>
+    <a href="#lesson12">Урок 1.2 2FA</a>
+    <a href="#lesson21">Урок 2.1 Фишинг</a>
+    <a href="#lesson22">Урок 2.2 Соцсети</a>
+    <a href="#lesson31">Урок 3.1 Устройства</a>
+    <a href="#lesson32">Урок 3.2 Wi-Fi и VPN</a>
+    <a href="#exam">Итоговый экзамен</a>
+</div>
+
+<div class="content">
+
+    <header>
+        <h1>🛡 Cyber Security Academy</h1>
+        <p>Интерактивный курс по цифровой безопасности</p>
+    </header>
+
+    <div class="progress-box">
+        <h3>Общий прогресс курса: <span id="progress-percent">0%</span></h3>
+        <p style="font-size: 14px; color: #8fffe9; margin-top: 5px;">Решено вопросов: <span id="solved-count">0</span> из 19</p>
+        <br>
+        <div class="progress-bar">
+            <div id="progress"></div>
+        </div>
+    </div>
+
+    <!-- МОДУЛЬ 1 -->
+    <section id="lesson11" class="card">
+        <h2>Урок 1.1. Анатомия надежного пароля</h2>
+        <h3>Подробная теория</h3>
+        <p>Пароль — это базовый рубеж защиты. Злоумышленники используют три основных метода взлома: <strong>Brute Force</strong> (прямой последовательный перебор всех комбинаций символов), <strong>атаки по словарям</strong> (проверка миллионов стандартных комбинаций, популярных слов и ранее утекших паролей) и <strong>Credential Stuffing</strong> (автоматическое тестирование пар логин/пароль, украденных с других сайтов).</p>
+        <p>Ключевой показатель устойчивости пароля — его <strong>информационная энтропия</strong> (мера случайности). Длина критически важнее состава: взлом случайного 8-символьного пароля со спецсимволами занимает несколько минут, а подбор случайной <strong>парольной фразы (Passphrase)</strong> из 4–5 несвязанных слов длиной более 16–20 символов может занять столетия. Никогда не используйте персональные данные (имена, даты, клички животных), которые легко собрать методами OSINT (разведки по открытым источникам).</p>
+        <p>Для генерации и надежного локального или облачного хранения сотен уникальных паролей применяются специализированные менеджеры паролей: <em>Bitwarden</em> (с открытым исходным кодом и синхронизацией) или <em>KeePass</em> (сверхнадежное автономное зашифрованное хранилище-контейнер).</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Придумайте сложную мастер-парольную фразу, используя метод «кубиков» или случайных ассоциаций, длиной не менее 18 символов, разделяя слова пробелами или дефисами. Проверьте концепцию устойчивости без ввода реальных данных.</p>
+
+        <div class="test" data-lesson="11">
+            <h3>Мини-тест (3 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Что такое атака типа Brute Force?</strong></p>
+                <button onclick="checkStep(this, true)">Последовательный автоматический перебор всех возможных комбинаций символов</button>
+                <button onclick="checkStep(this, false)">Метод кражи пароля через отправку фишинговых писем</button>
+                <button onclick="checkStep(this, false)">Перехват сетевого трафика в открытой сети</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Почему концепция Passphrase (парольных фраз) эффективнее коротких паролей?</strong></p>
+                <button onclick="checkStep(this, false)">Потому что словари хакеров не содержат обычные слова</button>
+                <button onclick="checkStep(this, true)">За счет большой длины экспоненциально растет время, необходимое на перебор</button>
+                <button onclick="checkStep(this, false)">Их легче взломать, но проще запомнить</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Какое преимущество дает менеджер паролей с открытым исходным кодом (например, Bitwarden)?</strong></p>
+                <button onclick="checkStep(this, false)">Он автоматически взламывает чужие аккаунты</button>
+                <button onclick="checkStep(this, false)">Он позволяет не использовать мастер-пароль вообще</button>
+                <button onclick="checkStep(this, true)">Код проверяется независимыми экспертами на отсутствие скрытых уязвимостей</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <section id="lesson12" class="card">
+        <h2>Урок 1.2. Двухфакторная аутентификация (2FA)</h2>
+        <h3>Подробная теория</h3>
+        <p>Двухфакторная аутентификация требует от пользователя подтверждения личности двумя разными типами факторов: <em>знание</em> (пароль) и <em>владение</em> (физический токен, смартфон с криптографическим ключом) или <em>биометрия</em>.</p>
+        <p><strong>Уязвимость SMS-аутентификации:</strong> Передача кодов через сотовые сети считается устаревшей и опасной. Хакеры используют метод <strong>SIM Swapping</strong> (выпуск дубликата вашей SIM-карты по поддельным доверенностям в салонах связи) или перехватывают SMS через уязвимости в глобальном протоколе связи SS7. </p>
+        <p><strong>Альтернатива:</strong> OTP-приложения (Google Authenticator, Яндекс Ключ, Bitwarden Authenticator). Они работают на алгоритме <strong>TOTP (Time-based One-Time Password)</strong>. Коды генерируются локально на вашем устройстве каждую минуту на основе секретного ключа (семени/seed), переданного при сканировании QR-кода, и текущего времени. Сеть для их генерации вообще не нужна, а перехватить такой код удаленно невозможно.</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Настройте генерацию TOTP-кодов в Google Authenticator или Яндекс Ключ для защиты вашей основной электронной почты и аккаунта в Telegram. Обязательно сохраните резервные коды восстановления (Backup codes)!</p>
+
+        <div class="test" data-lesson="12">
+            <h3>Мини-тест (3 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Какая главная опасность кроется в использовании SMS-кодов для 2FA?</strong></p>
+                <button onclick="checkStep(this, false)">SMS-сообщения слишком долго идут до телефона</button>
+                <button onclick="checkStep(this, true)">Злоумышленники могут выпустить дубликат SIM-карты (SIM Swapping) и перехватить код</button>
+                <button onclick="checkStep(this, false)">Мобильные операторы берут большую плату за получение таких SMS</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Требуется ли интернет-соединение OTP-приложению для генерации TOTP-кодов?</strong></p>
+                <button onclick="checkStep(this, true)">Нет, коды генерируются локально на основе времени устройства и секретного ключа</button>
+                <button onclick="checkStep(this, false)">Да, приложение отправляет запрос на сервер разработчика каждые 30 секунд</button>
+                <button onclick="checkStep(this, false)">Да, только через Wi-Fi соединение</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Зачем при включении 2FA сервисы выдают "коды восстановления" (Backup codes)?</strong></p>
+                <button onclick="checkStep(this, false)">Чтобы делиться ими со службой поддержки</button>
+                <button onclick="checkStep(this, false)">Для автоматического входа с чужих компьютеров без ввода пароля</button>
+                <button onclick="checkStep(this, true)">Для доступа к аккаунту в случае утери или поломки основного смартфона с 2FA</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <!-- МОДУЛЬ 2 -->
+    <section id="lesson21" class="card">
+        <h2>Урок 2.1. Как распознать фишинговое письмо за 10 секунд</h2>
+        <h3>Подробная теория</h3>
+        <p>Фишинг нацелен на эксплуатацию человеческих слабостей: невнимательности, страха, любопытства или спешки (социальная инженерия). Злоумышленники создают идеальные копии писем от банков, деканата или крупных корпораций.</p>
+        <p><strong>Анализ заголовков (Email Headers):</strong> Поле "От кого" (From) в почтовом клиенте легко подделать, указав любое имя (например, "Администрация Колледжа"). Однако детальный просмотр технических заголовков письма раскрывает реальный сервер отправки и домен. Всегда сверяйте доменное имя после символа @. Если там написано <code>support@colledge-security-update.ru</code> вместо официального <code>support@college.ru</code> — это фишинг.</p>
+        <p><strong>Скрытые гиперссылки:</strong> Текст ссылки в письме может выглядеть как <code>https://vk.com</code>, но HTML-тег <code>&lt;a href="..."&gt;</code> может вести на абсолютно другой сайт (например, фишинговый сервис сбора учетных данных). Наведение курсора мыши на ссылку без клика подсвечивает реальный целевой URL-адрес в левом нижнем углу браузера.</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Откройте в вашей почте любое официальное рассылочное письмо, найдите кнопку «Показать оригинал» / «Служебные заголовки» и найдите там строчки <code>From:</code>, <code>Return-Path</code> и записи проверок <code>SPF/DKIM</code>, подтверждающие легитимность домена.</p>
+
+        <div class="test" data-lesson="21">
+            <h3>Мини-тест (3 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Что произойдет, если вы просто наведете курсор мыши на ссылку в письме (без клика)?</strong></p>
+                <button onclick="checkStep(this, true)">В углу экрана отобразится реальный URL-адрес, куда ведет ссылка</button>
+                <button onclick="checkStep(this, false)">Компьютер автоматически скачает скрытый вирус</button>
+                <button onclick="checkStep(this, false)">Ссылка заблокируется системой безопасности</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Можно ли полностью доверять красивому отображаемому имени отправителя в письме?</strong></p>
+                <button onclick="checkStep(this, false)">Да, почтовые сервисы жестко проверяют имена при регистрации</button>
+                <button onclick="checkStep(this, true)">Нет, отображаемое имя можно подделать, нужно проверять реальный почтовый домен</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Какая формулировка в письме наиболее характерна для фишинговой атаки?</strong></p>
+                <button onclick="checkStep(this, false)">"Здравствуйте, ознакомьтесь с планом занятий на следующий месяц."</button>
+                <button onclick="checkStep(this, true)">"ВНИМАНИЕ! Ваш аккаунт взломан! Срочно перейдите по ссылке в течение 1 часа, иначе данные будут удалены!"</button>
+                <button onclick="checkStep(this, false)">"Спасибо за обращение, ваша заявка принята в обработку под номером #104."</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <section id="lesson22" class="card">
+        <h2>Урок 2.2. Безопасность в мессенджерах и социальных сетях</h2>
+        <h3>Подробная теория</h3>
+        <p>Современные мессенджеры (в особенности Telegram) стали основной площадкой для проведения атак социальной инженерии. Злоумышленники используют продвинутые боты-скраперы, собирающие информацию о пользователях, группах и их связях.</p>
+        <p><strong>Распространенные векторы атак:</strong><br>
+        1. <em>Угон аккаунтов через "голосования":</em> Вам пишет знакомый (чей аккаунт уже угнали) с просьбой поддержать племянницу в конкурсе рисунков. Ссылка ведет на сайт, где для авторизации и "подсчета голоса" просят ввести номер телефона и код из Telegram. Как только вы вводите код, злоумышленники мгновенно подключают к вашему аккаунту новое устройство, выкидывают вас из сессии и начинают спамить по вашим контактам.<br>
+        2. <em>Боты-двойники:</em> Создаются боты, визуально копирующие официальную поддержку Telegram или криптокошельков, выманивающие seed-фразы или пароли.</p>
+        <p>Помните: если близкий человек просит перевести деньги на карту в мессенджере — его аккаунт скомпрометирован. Свяжитесь с ним по альтернативному каналу связи связи.</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Зайдите в Telegram -> Настройки -> Конфиденциальность. Ограничьте возможность добавлять вас в группы и каналы (поставьте "Мои контакты"), а также скройте отображение вашей фотографии и номера телефона от незнакомцев.</p>
+
+        <div class="test" data-lesson="22">
+            <h3>Мини-тест (3 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Вам пишет старый знакомый с просьбой проголосовать за его ребенка на сайте. Для входа просят код из Telegram. Ваши действия?</strong></p>
+                <button onclick="checkStep(this, false)">Помогу другу, введу код, это ведь просто верификация</button>
+                <button onclick="checkStep(this, true)">Не буду вводить код. Ввод кода от Telegram на сторонних сайтах гарантирует угон аккаунта</button>
+                <button onclick="checkStep(this, false)">Перешлю код в официальную группу поддержки колледжа</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Что такое "Облачный пароль" (Two-Step Verification) в Telegram?</strong></p>
+                <button onclick="checkStep(this, true)">Дополнительный статичный пароль, который запрашивается при входе с нового устройства помимо СМС-кода</button>
+                <button onclick="checkStep(this, false)">Пароль для авторизации на серверах хранения медиафайлов</button>
+                <button onclick="checkStep(this, false)">Пароль, который нужно менять каждый день вручную</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Если знакомый просит скинуть деньги на карту, прислав её фотографию с его именем, можно ли переводить?</strong></p>
+                <button onclick="checkStep(this, false)">Да, имя ведь совпадает, значит все честно</button>
+                <button onclick="checkStep(this, true)">Нет, картинку карты с любым именем можно легко сгенерировать в фотошопе. Нужно позвонить человеку лично</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <!-- МОДУЛЬ 3 -->
+    <section id="lesson31" class="card">
+        <h2>Урок 3.1. Защита персональных гаджетов (BYOD)</h2>
+        <h3>Подробная теория</h3>
+        <p>Концепция <strong>BYOD (Bring Your Own Device)</strong> подразумевает использование личных смартфонов и ноутбуков для учебы или работы. Это создает серьезные риски для образовательной или корпоративной инфраструктуры.</p>
+        <p><strong>Риски использования пиратского ПО:</strong> Кряки, генераторы ключей и активаторы Windows/Office (например, популярные сборки KMS) в настоящее время модифицированы вирусописателями. В них интегрируют <strong>инфостилеры (Infostealers)</strong> — вредоносное ПО, предназначенное для скрытного сбора системных логов, куки-файлов браузера (session cookies), сессий мессенджеров и криптокошельков с последующей отправкой архива на командный сервер (C2) хакеров. Наличие встроенного Защитника Windows или антивируса часто отключается пользователем вручную во время запуска "активатора", что приводит к полной компрометации ОС.</p>
+        <p>Также критически важно контролировать права мобильных приложений. Избыточный доступ фонарика или калькулятора к списку контактов, SMS и камере свидетельствует о скрытых функциях слежки (Spyware).</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Запустите встроенное сканирование безопасности на вашем ноутбуке. На мобильном телефоне проверьте менеджер разрешений и отзовите доступ к памяти и геолокации у всех неиспользуемых утилит и игр.</p>
+
+        <div class="test" data-lesson="31">
+            <h3>Мини-тест (3 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Чем опасны программы-активаторы (кряки) для пиратского софта?</strong></p>
+                <button onclick="checkStep(this, false)">Они занимают слишком много места на жестком диске</button>
+                <button onclick="checkStep(this, true)">Они практически всегда содержат инфостилеры, крадущие сессии и пароли из браузеров</button>
+                <button onclick="checkStep(this, false)">Они лишь ухудшают качество графики в операционной системе</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Что такое куки-сессии (Session Cookies), которые воруют стилеры?</strong></p>
+                <button onclick="checkStep(this, true)">Специальные файлы, позволяющие хакеру зайти в ваши аккаунты без ввода логина, пароля и 2FA</button>
+                <button onclick="checkStep(this, false)">История посещения сайтов за последний месяц</button>
+                <button onclick="checkStep(this, false)">Список сохраненных закладок в браузере</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Какое разрешение мобильного приложения наиболее опасно для кражи банковских кодов?</strong></p>
+                <button onclick="checkStep(this, false)">Доступ к календарю и напоминаниям</button>
+                <button onclick="checkStep(this, false)">Доступ к камере смартфона</button>
+                <button onclick="checkStep(this, true)">Доступ к чтению/отправке SMS и чтению уведомлений</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <section id="lesson32" class="card">
+        <h2>Урок 3.2. Безопасный Wi-Fi и основы шифрования трафика</h2>
+        <h3>Подробная теория</h3>
+        <p>Открытые Wi-Fi сети (в кафе, метро или общежитии колледжа) по умолчанию не используют беспроводное шифрование на уровне линка. Любой человек, подключенный к этой же сети, с помощью программы-сниффера (например, Wireshark) может перехватывать чужие сетевые пакеты.</p>
+        <p><strong>Атака Man-in-the-Middle (MITM):</strong> Злоумышленник может развернуть собственную точку доступа с таким же именем, как у кафе (например, <code>Cafe_Free_WiFi</code>). Ваше устройство подключится к ней автоматически. Если вы зайдете на сайт, использующий незащищенный протокол HTTP, все вводимые данные (пароли, номера карт) пройдут сквозь прокси-сервер хакера в открытом виде.</p>
+        <p><strong>Решение:</strong> Технология <strong>VPN (Virtual Private Network)</strong>. VPN создает защищенный виртуальный туннель поверх текущего сетевого подключения. Весь трафик от вашего устройства до VPN-сервера упаковывается (инкапсулируется) и шифруется стойкими алгоритмами (например, AES-256 / ChaCha20). Даже если трафик будет полностью перехвачен на роутере в общежитии, хакер увидит лишь беспорядочный набор зашифрованных байт, расшифровать которые невозможно.</p>
+        
+        <h3>Практическое задание</h3>
+        <p>Проверьте настройки вашего домашнего роутера: убедитесь, что тип шифрования установлен как минимум на WPA2-AES или WPA3, а WPS (уязвимый протокол быстрого подключения) полностью отключен.</p>
+
+        <div class="test" data-lesson="32">
+            <h3>Мини-тест (4 вопроса)</h3>
+            
+            <div class="test-question">
+                <p><strong>1. Почему опасно авторизовываться в онлайн-банке через открытый Wi-Fi в кафе?</strong></p>
+                <button onclick="checkStep(this, true)">Трафик не зашифрован на сетевом уровне, возможен перехват данных через атаку Man-in-the-Middle</button>
+                <button onclick="checkStep(this, false)">Открытый Wi-Fi автоматически блокирует транзакции</button>
+                <button onclick="checkStep(this, false)">Сеть Wi-Fi может разрядить батарею вашего смартфона</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>2. Как именно VPN защищает данные в публичной сети?</strong></p>
+                <button onclick="checkStep(this, false)">Он физически запрещает другим людям подключаться к роутеру</button>
+                <button onclick="checkStep(this, true)">Он инкапсулирует и надежно шифрует трафик внутри изолированного туннеля</button>
+                <button onclick="checkStep(this, false)">Он переводит все сайты на русский язык</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>3. Что увидит злоумышленник, перехвативший ваш трафик, зашифрованный с помощью качественного VPN?</strong></p>
+                <button onclick="checkStep(this, false)">Ваш логин и пароль в текстовом формате</button>
+                <button onclick="checkStep(this, false)">Картинки сайтов, которые вы открывали</button>
+                <button onclick="checkStep(this, true)">Беспорядочный набор зашифрованных символов (рандомный шум)</button>
+            </div>
+
+            <div class="test-question">
+                <p><strong>4. Какой протокол на домашнем роутере рекомендуется отключить из-за критических уязвимостей взлома по PIN-коду?</strong></p>
+                <button onclick="checkStep(this, true)">WPS (Wi-Fi Protected Setup)</button>
+                <button onclick="checkStep(this, false)">WPA2-PSK</button>
+                <button onclick="checkStep(this, false)">DHCP</button>
+            </div>
+            <div class="lesson-status"></div>
+        </div>
+    </section>
+
+    <!-- ИТОГОВЫЙ ЭКЗАМЕН -->
+    <section id="exam" class="card">
+        <h2>🛡 Итоговый экзамен курса</h2>
+        <p>Для завершения обучения в академии цифровой безопасности, ответьте на финальные контрольные вопросы. Система допустит вас к генерации сертификата только при условии 100% прохождения всех предыдущих тестов.</p>
+        
+        <div class="final-test">
+            <div class="question">
+                <p><strong>Вопрос 1:</strong> Из какого расчета строится концепция построения безопасных парольных фраз (Passphrase)?</p>
+                <input type="radio" name="q1" id="q1_1"> <label for="q1_1">Использование спецсимволов в начале короткого слова</label><br>
+                <input type="radio" name="q1" id="q1_2"> <label for="q1_2">Экспоненциальное увеличение энтропии за счет экстремального увеличения общей длины фразы</label><br>
+                <input type="radio" name="q1" id="q1_3"> <label for="q1_3">Использование генератора ключей, встроенного в пиратский софт</label>
+            </div>
+
+            <div class="question">
+                <p><strong>Вопрос 2:</strong> На каком алгоритме работают современные приложения двухфакторной аутентификации (OTP)?</p>
+                <input type="radio" name="q2" id="q2_1"> <label for="q2_1">SS7 Глобальный протокол маршрутизации</label><br>
+                <input type="radio" name="q2" id="q2_2"> <label for="q2_2">TOTP (Time-based One-Time Password - генерация кодов на основе времени)</label><br>
+                <input type="radio" name="q2" id="q2_3"> <label for="q2_3">MD5-хеширование статических строк данных</label>
+            </div>
+
+            <div class="question">
+                <p><strong>Вопрос 3:</strong> Какая базовая мера предосторожности защитит от фишинга по скрытым ссылкам?</p>
+                <input type="radio" name="q3" id="q3_1"> <label for="q3_1">Обязательное наведение курсора мыши на линк для валидации реального URL домена перед кликом</label><br>
+                <input type="radio" name="q3" id="q3_2"> <label for="q3_2">Быстрый клик по ссылке с последующим закрытием вкладки</label><br>
+                <input type="radio" name="q3" id="q3_3"> <label for="q3_3">Использование открытых Wi-Fi точек в общежитии</label>
+            </div>
+
+            <button class="exam-btn" onclick="checkExam()">Сдать экзамен</button>
+            
+            <div id="certificate">
+                <h2>🏆 СЕРТИФИКАТ КИБЕРСПЕЦИАЛИСТА</h2>
+                <p>Настоящим подтверждается, что студент успешно освоил полный практический курс <strong>Digital Fortress Academy</strong>, изучил методы защиты от фишинга, социальной инженерии и закрепил навыки безопасного шифрования данных.</p>
+                <p style="color: #00ffd5; margin-top: 15px; font-weight: bold;">Статус: ЗАЩИТА АКТИВИРОВАНА 🛡</p>
+            </div>
+            <div id="exam-error" class="result" style="color: #ff4a4a;"></div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Общее количество вопросов во ВСЕХ мини-тестах на странице (3+3+3+3+3+4 = 19 вопросов)
+    const totalQuestionsCount = 19;
+    
+    // Хранилище уникальных ID решенных вопросов
+    let solvedQuestions = new Set();
+
+    // Каждому вопросу на странице присвоим уникальный индекс автоматически при загрузке
+    document.addEventListener("DOMContentLoaded", () => {
+        let allQuestions = document.querySelectorAll('.test-question');
+        allQuestions.forEach((q, index) => {
+            q.setAttribute('data-q-id', 'q_index_' + index);
+            
+            // Навесим обработчики стилей на кнопки внутри вопросов
+            let buttons = q.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Убираем активные классы ошибок у соседей по вопросу
+                    buttons.forEach(b => b.classList.remove('wrong-choice'));
+                });
+            });
+        });
+    });
+
+    function checkStep(button, isCorrect) {
+        let questionBlock = button.closest('.test-question');
+        let questionId = questionBlock.getAttribute('data-q-id');
+        let allButtons = questionBlock.querySelectorAll('button');
+
+        if (isCorrect) {
+            // Если ответ верный
+            solvedQuestions.add(questionId);
+            
+            // Фиксируем и блокируем вопрос
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = "0.5";
+                btn.style.background = "#1f2937";
+                btn.style.color = "#9ca3af";
+            });
+            
+            button.style.opacity = "1";
+            button.style.background = "#00ffd5";
+            button.style.color = "black";
+            
+            // Подсветка блока вопроса зеленым бордером
+            questionBlock.style.borderLeft = "4px solid #00ffd5";
+        } else {
+            // Если ответ неверный
+            button.classList.add('wrong-choice');
+            button.style.background = "#ff4a4a";
+            button.style.color = "white";
+        }
+
+        // Пересчет глобальной шкалы прогресса
+        updateGlobalProgress();
+    }
+
+    function updateGlobalProgress() {
+        let solvedCount = solvedQuestions.size;
+        let percentage = Math.round((solvedCount / totalQuestionsCount) * 100);
+        
+        // Обновляем визуальные элементы интерфейса
+        document.getElementById('progress').style.width = percentage + '%';
+        document.getElementById('progress-percent').innerText = percentage + '%';
+        document.getElementById('solved-count').innerText = solvedCount;
+    }
+
+    function checkExam() {
+        let examError = document.getElementById('exam-error');
+        let certificate = document.getElementById('certificate');
+        
+        // Проверка: пройдены ли абсолютно все 19 вопросов мини-тестов
+        if (solvedQuestions.size < totalQuestionsCount) {
+            examError.innerHTML = "⚠️ Доступ заблокирован! Чтобы сдать экзамен, сначала правильно решите ВСЕ вопросы в мини-тестах выше. У вас решено вопросов: " + solvedQuestions.size + " из " + totalQuestionsCount;
+            certificate.style.display = "none";
+            return;
+        }
+
+        // Проверяем радиокнопки экзамена
+        let q1 = document.getElementById('q1_2').checked; 
+        let q2 = document.getElementById('q2_2').checked; 
+        let q3 = document.getElementById('q3_1').checked; 
+
+        if (q1 && q2 && q3) {
+            examError.innerHTML = "";
+            certificate.style.display = "block";
+            certificate.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            examError.innerHTML = "❌ Ошибка в финальных ответах экзамена. Тщательно обдумайте архитектуру безопасности и попробуйте снова!";
+            certificate.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
